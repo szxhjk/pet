@@ -522,18 +522,60 @@ main section {
   background: #f8fbfa;
 }
 
-.review-grid {
+.review-carousel {
+  position: relative;
+}
+
+.review-window {
+  overflow: hidden;
+}
+
+.review-track {
+  display: flex;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.review-slide {
+  min-width: 100%;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 
 .review {
-  min-height: 210px;
+  min-height: 236px;
   padding: 22px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--white);
+  box-shadow: 0 14px 34px rgba(32, 34, 37, 0.07);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.review:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 42px rgba(32, 34, 37, 0.11);
+}
+
+.review-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.review-topline span {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(207, 231, 223, 0.52);
+  color: var(--sage);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
 }
 
 .stars {
@@ -545,10 +587,63 @@ main section {
 .review p {
   margin: 14px 0 20px;
   color: #3f4852;
+  font-size: 15px;
 }
 
 .review strong {
   color: var(--blue);
+}
+
+.review-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.review-arrow {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--blue);
+  background: var(--white);
+  cursor: pointer;
+  font-size: 28px;
+  line-height: 1;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.review-arrow:hover {
+  color: var(--white);
+  background: var(--sage);
+  transform: translateY(-2px);
+}
+
+.review-dots {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.review-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #c9d6d1;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease, width 0.2s ease;
+}
+
+.review-dot.is-active {
+  width: 24px;
+  border-radius: 999px;
+  background: var(--sage);
 }
 
 .contact {
@@ -716,9 +811,12 @@ footer {
     max-width: 520px;
   }
 
-  .service-grid,
-  .review-grid {
+  .service-grid {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .review-slide {
+    grid-template-columns: 1fr;
   }
 
   .steps {
@@ -753,8 +851,7 @@ footer {
 
   .quick-facts,
   .service-grid,
-  .steps,
-  .review-grid {
+  .steps {
     grid-template-columns: 1fr;
   }
 

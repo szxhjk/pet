@@ -17,6 +17,69 @@ const spacePhotos = [
   }
 ];
 
+const reviewSlides = [
+  [
+    {
+      rating: "★★★★★",
+      text: "我家比熊容易打结，美容师会先说明哪里不能硬梳，修完很自然，回家后也没有一直挠。",
+      author: "豆豆主人",
+      tag: "精修美容"
+    },
+    {
+      rating: "★★★★★",
+      text: "猫第一次在外面洗澡，本来很担心，店员一直发状态图，接回时窝在包里很放松。",
+      author: "年糕主人",
+      tag: "猫咪低压洗护"
+    },
+    {
+      rating: "★★★★★",
+      text: "店里没有刺鼻香味，洗完摸起来很蓬松，耳朵和脚底也清理得细，细节确实舒服。",
+      author: "阿柚主人",
+      tag: "基础洗护"
+    }
+  ],
+  [
+    {
+      rating: "★★★★★",
+      text: "老年犬腿脚不太好，工作人员会放慢节奏，中途还提醒我们皮肤有点干，挺贴心。",
+      author: "米粒主人",
+      tag: "老年宠护理"
+    },
+    {
+      rating: "★★★★★",
+      text: "之前在别处剪得不太满意，这次会先沟通脸型和长度，剪完精神很多，也不夸张。",
+      author: "可乐主人",
+      tag: "造型修剪"
+    },
+    {
+      rating: "★★★★★",
+      text: "预约时间比较准，不用和很多宠物一起等。洗护记录也会发过来，下次能直接接着做。",
+      author: "小满主人",
+      tag: "预约体验"
+    }
+  ],
+  [
+    {
+      rating: "★★★★★",
+      text: "我家猫怕吹风，店员分段吹干，还会停下来安抚。接回去没有炸毛，晚上正常吃饭。",
+      author: "芝麻主人",
+      tag: "敏感宠物"
+    },
+    {
+      rating: "★★★★★",
+      text: "接送很方便，到了会拍门店照片确认，洗完的毛发状态比自己在家洗稳定多了。",
+      author: "奥利奥主人",
+      tag: "同城接送"
+    },
+    {
+      rating: "★★★★★",
+      text: "脚底毛、指甲和耳朵都处理得很干净，香味淡淡的，不是那种盖住味道的浓香。",
+      author: "团团主人",
+      tag: "细节护理"
+    }
+  ]
+];
+
 function SpaceCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -70,6 +133,77 @@ function SpaceCarousel() {
             key={photo.src}
           />
         ))}
+      </div>
+    </div>
+  );
+}
+
+function ReviewCarousel() {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const showSlide = (index: number) => {
+    setActiveIndex((index + reviewSlides.length) % reviewSlides.length);
+  };
+
+  useEffect(() => {
+    const timerId = window.setInterval(() => {
+      setActiveIndex((index) => (index + 1) % reviewSlides.length);
+    }, 5200);
+
+    return () => window.clearInterval(timerId);
+  }, []);
+
+  return (
+    <div className="review-carousel" aria-label="客户评价轮播">
+      <div className="review-window">
+        <div
+          className="review-track"
+          style={{ transform: `translateX(-${activeIndex * 100}%)` }}
+        >
+          {reviewSlides.map((slide, slideIndex) => (
+            <div className="review-slide" key={`review-slide-${slideIndex}`}>
+              {slide.map((review) => (
+                <article className="review" key={review.author}>
+                  <div className="review-topline">
+                    <div className="stars" aria-label="五星评价">{review.rating}</div>
+                    <span>{review.tag}</span>
+                  </div>
+                  <p>{review.text}</p>
+                  <strong>{review.author}</strong>
+                </article>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="review-controls">
+        <button
+          className="review-arrow"
+          type="button"
+          aria-label="上一组客户评价"
+          onClick={() => showSlide(activeIndex - 1)}
+        >
+          &#8249;
+        </button>
+        <div className="review-dots" aria-label="选择客户评价">
+          {reviewSlides.map((_, index) => (
+            <button
+              className={`review-dot${index === activeIndex ? " is-active" : ""}`}
+              type="button"
+              aria-label={`第 ${index + 1} 组客户评价`}
+              onClick={() => showSlide(index)}
+              key={`review-dot-${index}`}
+            />
+          ))}
+        </div>
+        <button
+          className="review-arrow"
+          type="button"
+          aria-label="下一组客户评价"
+          onClick={() => showSlide(activeIndex + 1)}
+        >
+          &#8250;
+        </button>
       </div>
     </div>
   );
@@ -262,23 +396,7 @@ export default function Home() {
               <h2>主人们的反馈</h2>
               <p>我们更在意宠物回家后的状态：毛发是否清爽，情绪是否稳定。</p>
             </div>
-            <div className="review-grid">
-              <article className="review">
-                <div className="stars">★★★★★</div>
-                <p>我家比熊容易打结，美容师会先说明哪里不能硬梳，修完很自然。</p>
-                <strong>豆豆主人</strong>
-              </article>
-              <article className="review">
-                <div className="stars">★★★★★</div>
-                <p>猫第一次在外面洗澡，本来很担心，店员一直发状态图，接回很放松。</p>
-                <strong>年糕主人</strong>
-              </article>
-              <article className="review">
-                <div className="stars">★★★★★</div>
-                <p>店里没有刺鼻香味，洗完摸起来很蓬松，耳朵和脚底也清理得细。</p>
-                <strong>阿柚主人</strong>
-              </article>
-            </div>
+            <ReviewCarousel />
           </div>
         </section>
 
