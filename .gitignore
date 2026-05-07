@@ -10,6 +10,9 @@ node_modules/
 # local preview helpers
 preview-server.js
 
+# Codex local environment metadata
+.codex/
+
 # Next.js
 .next/
 out/
